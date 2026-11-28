@@ -4,7 +4,7 @@
       "inputs": {
         "axctl": "axctl",
         "nixpkgs": [
-          "nixpkgs"
+          "nixpkgs-unstable"
         ]
       },
       "locked": {

@@ -31,7 +31,8 @@
 		ambxst =
 		{
 			url = "github:Axenide/Ambxst";
-			inputs.nixpkgs.follows = "nixpkgs";
+			# axctl needs Go >= 1.27.1; stable nixpkgs only has 1.26.
+			inputs.nixpkgs.follows = "nixpkgs-unstable";
 		};
 	};
 	outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, nixpkgs-unstable, freesmlauncher, ambxst, ... }:
