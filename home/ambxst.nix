@@ -26,6 +26,15 @@ in
             position = "0x0",
             scale = 0.67
         })
+
+        -- Natural (Mac-style) touchpad scrolling.
+        hl.config({
+            input = {
+                touchpad = {
+                    natural_scroll = true
+                }
+            }
+        })
     '';
 
     # Create ~/.local/share/ambxst/hyprland.lua after a fresh switch. Ambxst
