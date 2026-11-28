@@ -9,9 +9,6 @@
 
 	users.users.banumath.extraGroups = [ "input" "dialout" "uinput" ];
 
-	btechos.darkshadow.enable = true;
-	btechos.darkshadow.user = config.btechos.user.name;
-
 	btechos.flatpaks.enable = true;
 
 	# The laptop panel is the main screen: 1366x768 at 0.67 scale.
@@ -30,8 +27,9 @@
 	services.thermald.enable = lib.mkDefault true;
 	powerManagement.enable = lib.mkDefault true;
 
-	# DarkShadow's own SDDM login screen; the older greeters stay off.
-	programs.shadows-shell.sddm = lib.mkForce true;
+	# SDDM is the login screen; the older greeters stay off.
+	services.displayManager.sddm.wayland.enable = lib.mkForce true;
+	services.displayManager.sddm.enable = lib.mkForce true;
 	services.greetd.enable = lib.mkForce false;
 	programs.regreet.enable = lib.mkForce false;
 

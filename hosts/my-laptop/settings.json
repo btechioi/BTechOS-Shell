@@ -35,7 +35,7 @@
       "position": "2050x0"
     }
   },
-  "wallpaper": "city-night",
+  "wallpaper": "current",
   "nilo": {
     "enable": false,
     "acceleration": "cpu",

@@ -8,20 +8,19 @@
 		./home/nvim.nix
 		./home/zsh.nix
 		./home/thunar.nix
-		# ./home/hyprland.nix  # replaced by DarkShadowShell
+		# ./home/hyprland.nix  # Ambxst sources its generated config instead
 		./home/kitty.nix
 		./home/scripts.nix
 		./home/desktop-entries.nix
 		./home/default-apps.nix
 		./home/viewers.nix
-		# ./home/wallpaper.nix  # replaced by DarkShadowShell
+		# ./home/wallpaper.nix  # Ambxst owns the wallpaper picker
 		./home/hypridle.nix
-		# ./home/hyprlock.nix  # replaced by DarkShadow's rice-lock
+		# ./home/hyprlock.nix  # the lock screen is chosen by Ambxst
 		./home/zen.nix
 		./home/bluetooth.nix
 		./home/cli.nix
-		# ./home/refresh.nix  # replaced by DarkShadowShell
-		# ./home/shell.nix  # replaced by DarkShadowShell
+		./home/ambxst.nix
 		./home/fastfetch.nix
 		./home/clipboard.nix
 		./home/deck.nix

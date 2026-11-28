@@ -28,12 +28,13 @@
 			inputs.nixpkgs.follows = "nixpkgs-unstable";
 		};
 
-		darkshadowShell =
+		ambxst =
 		{
-			url = "github:shadowww-dev/DarkShadowShell";
+			url = "github:Axenide/Ambxst";
+			inputs.nixpkgs.follows = "nixpkgs";
 		};
 	};
-	outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, nixpkgs-unstable, freesmlauncher, darkshadowShell, ... }:
+	outputs = inputs@{ self, nixpkgs, home-manager, zen-browser, nixpkgs-unstable, freesmlauncher, ambxst, ... }:
 	let
 		system = "x86_64-linux";
 		pkgs = nixpkgs.legacyPackages.${system};
@@ -48,7 +49,6 @@
 			imports =
 			[
 				home-manager.nixosModules.home-manager
-				inputs.darkshadowShell.nixosModules.default
 				./modules
 			];
 

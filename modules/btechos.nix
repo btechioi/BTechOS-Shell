@@ -1,13 +1,11 @@
 # btechos.nix by poligle
 
-{ config, lib, pkgs, inputs ? { }, ... }:
+{ config, lib, pkgs, ... }:
 let
     cfg = config.btechos;
 
-    # Store source of the shell, so wallpaper lookups stay pure (no absolute
-    # path into someone's home directory).
-    shellSrc = inputs.darkshadowShell.outPath or null;
-    wallpaperDirs = if shellSrc == null then [ ../wallpapers ] else [ "${shellSrc}/wallpapers" ];
+    # Wallpapers ship with the repo; no shell flake needed.
+    wallpaperDirs = [ ../wallpapers ];
 
     outputType = lib.types.submodule
     {
@@ -96,10 +94,10 @@ in
         wallpaper = lib.mkOption
         {
             type = lib.types.str;
-            default = "city-night";
+            default = "current";
             description = ''
                 Default wallpaper: a picture's name, its file name without the
-                extension in letters, digits, "_" and "-" (theme/wallpapers.nix).
+                extension in letters, digits, "_" and "-" (wallpapers/ in the repo).
             '';
         };
 

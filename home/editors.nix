@@ -30,7 +30,7 @@ in
 	};
 
 	# OpenCode 2 reads cli.json. The theme follows the desktop's system theme
-	# (DarkShadow's dynamic colors), so no fixed theme name is written.
+	# (the desktop's dynamic colors), so no fixed theme name is written.
 	home.activation.opencodeSystemTheme = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
 		cli=${lib.escapeShellArg opencodeCli}
 

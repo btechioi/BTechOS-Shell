@@ -1,17 +1,44 @@
 {
   "nodes": {
-    "darkshadowShell": {
+    "ambxst": {
+      "inputs": {
+        "axctl": "axctl",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
       "locked": {
-        "lastModified": 1795734762,
-        "narHash": "sha256-3jEmG7+hlyMoy7vUM+uW291zNrJDGqmxhtZjjvVVaMY=",
-        "owner": "shadowww-dev",
-        "repo": "DarkShadowShell",
-        "rev": "b69b9b2e53af3e227e65655374505740942970b3",
+        "lastModified": 1795274988,
+        "narHash": "sha256-LAZPkYxj9IyAvNrn0/cr20SYzgObnpOpfVZ8S61Qy/M=",
+        "owner": "Axenide",
+        "repo": "Ambxst",
+        "rev": "730f0f7bce1cc11740ac98ff3141f14bbc968fb2",
         "type": "github"
       },
       "original": {
-        "owner": "shadowww-dev",
-        "repo": "DarkShadowShell",
+        "owner": "Axenide",
+        "repo": "Ambxst",
+        "type": "github"
+      }
+    },
+    "axctl": {
+      "inputs": {
+        "nixpkgs": [
+          "ambxst",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795274740,
+        "narHash": "sha256-Mb0wDmxPKg9MwnlMk6QR2+XMUrIthtyhZhTAPZ/y/FE=",
+        "owner": "Axenide",
+        "repo": "axctl",
+        "rev": "cdf8205d53ce020be23531a0d3a13b9a9bbd693a",
+        "type": "github"
+      },
+      "original": {
+        "owner": "Axenide",
+        "repo": "axctl",
         "type": "github"
       }
     },
@@ -123,7 +150,7 @@
     },
     "root": {
       "inputs": {
-        "darkshadowShell": "darkshadowShell",
+        "ambxst": "ambxst",
         "freesmlauncher": "freesmlauncher",
         "home-manager": "home-manager",
         "nixpkgs": "nixpkgs",

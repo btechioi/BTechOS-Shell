@@ -58,26 +58,14 @@ let
             pkgs.util-linux pkgs.openssh pkgs.xkbvalidate config.systemd.package config.nix.package ];
         text = ''
             flake=''${BTechOS_FLAKE:-${flake}}
-            # Multi-host: settings.json lives in hosts/<name>/. Pick the one
-            # whose host.name is this machine, never the first one in the glob.
-            me=''${BTechOS_HOST:-$(uname -n)}
-            settings=""
-            if [ -f "$flake/settings.json" ] && [ "$(jq -r '.host.name // empty' "$flake/settings.json" 2>/dev/null)" = "$me" ]; then
-                settings="$flake/settings.json"
-            elif [ -f "$flake/hosts/$me/settings.json" ]; then
-                settings="$flake/hosts/$me/settings.json"
-            else
+            # Multi-host: settings.json lives in hosts/<name>/, not at the flake root.
+            settings="$flake/settings.json"
+            if [ ! -f "$settings" ]; then
                 for candidate in "$flake"/hosts/*/settings.json; do
                     [ -f "$candidate" ] || continue
-                    if [ "$(jq -r '.host.name // empty' "$candidate" 2>/dev/null)" = "$me" ]; then
-                        settings="$candidate"
-                        break
-                    fi
+                    settings="$candidate"
+                    break
                 done
-            fi
-            if [ -z "$settings" ]; then
-                echo "BTechOS: no settings.json for host '$me' in $flake (set BTechOS_HOST to override)." >&2
-                exit 2
             fi
             run=/run/btechos
             aside=$run/aside
@@ -93,11 +81,12 @@ let
 
             # What changes the system runs as root, all of it, so that it holds the lock throughout.
             become_root() {
-                local keep_env=()
+                local keep_flake=()
                 if [ "$(id -u)" != 0 ]; then
-                    [ -n "''${BTechOS_FLAKE:-}" ] && keep_env+=(--preserve-env=BTechOS_FLAKE)
-                    [ -n "''${BTechOS_HOST:-}" ] && keep_env+=(--preserve-env=BTechOS_HOST)
-                    exec sudo "''${keep_env[@]}" "$(readlink -f "$0")" "$@"
+                    if [ -n "''${BTechOS_FLAKE:-}" ]; then
+                        keep_flake=(--preserve-env=BTechOS_FLAKE)
+                    fi
+                    exec sudo "''${keep_flake[@]}" "$(readlink -f "$0")" "$@"
                 fi
             }
 
@@ -275,7 +264,7 @@ let
             usage() {
                 echo "Usage: btechos rebuild | update [--unit] | check [--json] | settings | version | dev [path|off] | apply FILE | welcome | watch"
                 echo "       btechos generations [--json] | changes N | boot N | switch N [--unit] | clean DAYS [--unit]"
-                echo "The machine's flake: $flake  (host: $me, settings: $settings)"
+                echo "The machine's flake: $flake"
             }
 
             read_as_caller() {

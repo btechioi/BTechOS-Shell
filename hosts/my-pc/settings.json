@@ -21,7 +21,7 @@
       "height": 1080
     }
   },
-  "wallpaper": "city-night",
+  "wallpaper": "current",
   "nilo": {
     "enable": false,
     "acceleration": "cpu",

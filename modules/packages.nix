@@ -12,6 +12,7 @@ in
         wget
         git
         unzip
+        lxqt.lxqt-policykit
         fastfetch
         btop
         brightnessctl
@@ -29,9 +30,7 @@ in
         matugen
         imagemagick
 
-        # Game mode: MangoHud's FPS log feeds the shell's game bar, and
-        # gamemode gives games the daemon's performance tweaks when launched
-        # with `gamemoderun`.
+        # Game mode: MangoHud's FPS log and the gamemode daemon.
         mangohud
         gamemode
 
@@ -46,6 +45,9 @@ in
     ];
 
     programs.nix-ld.enable = true;
+
+    # Ambxst's screen recorder needs the NixOS Portal backend.
+    programs.gpu-screen-recorder.enable = lib.mkDefault true;
 
     # Libraries for programs that arrive as ordinary Linux binaries
     programs.nix-ld.libraries = with pkgs;

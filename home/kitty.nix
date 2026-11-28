@@ -26,7 +26,7 @@ in
 			dynamic_background_opacity = true;
 		};
 
-		# matugen (DarkShadow's dynamic theming) writes current-theme.conf on
+		# matugen (the desktop's dynamic theming) writes current-theme.conf on
 		# every wallpaper/colour change and reloads kitty with SIGUSR1.
 		extraConfig = ''
 			include current-theme.conf

@@ -7,11 +7,9 @@
 
 	users.users.banumath.extraGroups = [ "input" "dialout" ];
 
-	btechos.darkshadow.enable = true;
-	btechos.darkshadow.user = config.btechos.user.name;
-
-	# Boot to DarkShadow's SDDM login screen, not a TTY.
-	programs.shadows-shell.sddm = lib.mkForce true;
+	# Boot to SDDM, not a TTY.
+	services.displayManager.sddm.wayland.enable = lib.mkForce true;
+	services.displayManager.sddm.enable = lib.mkForce true;
 	services.greetd.enable = lib.mkForce false;
 
 	btechos.flatpaks.enable = true;
