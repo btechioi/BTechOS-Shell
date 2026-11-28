@@ -19,6 +19,13 @@ in
 
         -- OVERRIDES
         -- Anything here wins over Ambxst's generated settings.
+        -- The laptop panel is 1366x768; keep it at 0.67 scale.
+        hl.monitor({
+            output = "eDP-1",
+            mode = "1366x768@60",
+            position = "0x0",
+            scale = 0.67
+        })
     '';
 
     # Create ~/.local/share/ambxst/hyprland.lua after a fresh switch. Ambxst
