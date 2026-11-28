@@ -36,9 +36,8 @@
 
 	home.packages =
 	[
-		pkgs.pavucontrol
-		pkgs.networkmanagerapplet
-		pkgs.libnotify
+		# Ambxst bundles pavucontrol, nm-applet and libnotify; adding them
+		# here collides in home-manager's buildEnv (same bin paths).
 		pkgs.awww
 		pkgs.grim
 		pkgs.slurp
