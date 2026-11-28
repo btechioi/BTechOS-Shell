@@ -23,8 +23,10 @@ in
     {
         virtualisation =
         {
-            memorySize = 8192;
-            cores = 4;
+            # This host has ~7.6 GiB total and ~3.5 GiB free; keep the guest
+            # inside what is actually available and let KVM do the heavy work.
+            memorySize = 3072;
+            cores = 2;
             diskSize = 8192;
             # Hyprland draws with GL: virtio-gpu with virgl, shown by GTK, which scales it to its
             # window. The screen is the site's pictures', 1920x1200.
@@ -50,6 +52,9 @@ in
 
         # No installer asked for a password, and the session starts by itself once at boot.
         users.users.${user}.initialPassword = "btechos";
+        services.greetd.enable = true;
+        services.displayManager.sddm.enable = lib.mkForce false;
+        services.displayManager.sddm.wayland.enable = lib.mkForce false;
         services.greetd.settings.initial_session =
         {
             inherit user;
