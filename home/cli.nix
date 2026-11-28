@@ -27,7 +27,8 @@
     [
         ripgrep
         fd
-        jq
         dust
+        # jq comes bundled with Ambxst; adding pkgs.jq here collides in
+        # home-manager's buildEnv (bin/jq exists in both packages).
     ];
 }
